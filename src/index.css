@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-cafe-dark: #0c0a09;
+  --color-cafe-wood: #1c1917;
+  --color-cafe-card: #292524;
+  --color-cafe-border: #44403c;
+  --color-cafe-gold: #d4af37;
+  --color-cafe-amber: #d97706;
+  --color-cafe-cream: #fafaf9;
+  --color-cafe-espresso: #451a03;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cafe-dark);
+  color: var(--color-cafe-cream);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Glassmorphism custom classes */
+.glass {
+  background: rgba(28, 25, 23, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-hover:hover {
+  background: rgba(28, 25, 23, 0.85);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 30px -15px rgba(212, 175, 55, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cafe-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-cafe-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cafe-gold);
+}
+
+/* 3D and Perspective utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* 3D button active scaling */
+.btn-3d {
+  transform: translateY(0);
+  box-shadow: 0 4px 0 0 #b45309, 0 10px 20px -5px rgba(217, 119, 6, 0.3);
+  transition: all 0.15s ease-out;
+}
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #b45309, 0 4px 10px -5px rgba(217, 119, 6, 0.3);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Liquid Wave animations */
+@keyframes wave {
+  0% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-25%) scaleY(0.85); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+.animate-wave {
+  animation: wave 8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Coffee Steam Animation */
+@keyframes steam {
+  0% { transform: translateY(0) scaleX(0.9) translateZ(0); opacity: 0; }
+  15% { opacity: 0.4; }
+  50% { transform: translateY(-15px) scaleX(1.2) translateZ(0); opacity: 0.25; }
+  100% { transform: translateY(-35px) scaleX(0.8) translateZ(0); opacity: 0; }
+}
+.animate-steam {
+  animation: steam 5s ease-in-out infinite;
+}
+
+/* Floating Beans Animation */
+@keyframes float-bean-1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(15deg); }
+}
+@keyframes float-bean-2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-10deg); }
+}
+.animate-float-bean-1 {
+  animation: float-bean-1 6s ease-in-out infinite;
+}
+.animate-float-bean-2 {
+  animation: float-bean-2 5s ease-in-out infinite;
+}
